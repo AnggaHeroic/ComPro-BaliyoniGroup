@@ -1,0 +1,48 @@
+@extends('layouts.public', ['title' => $company['name']])
+
+@section('content')
+<x-web.page-header :eyebrow="$company['sector']" :title="$company['name']">{{ $lorem }}</x-web.page-header>
+
+<section class="py-20 sm:py-24">
+    <div class="container-site grid gap-12 lg:grid-cols-3 lg:gap-16">
+        <div class="lg:col-span-2">
+            <x-web.placeholder class="aspect-[16/9]" :label="$company['name']" />
+            <div data-reveal class="mt-10">
+                <h2 class="text-2xl font-black tracking-tight text-black-soft">Lorem ipsum dolor sit amet</h2>
+                <span class="mt-4 block h-0.5 w-10 bg-brand-bright" aria-hidden="true"></span>
+                <p class="mt-5 text-base leading-relaxed text-muted">{{ $lorem }}</p>
+                <p class="mt-4 text-base leading-relaxed text-muted">{{ $lorem }}</p>
+            </div>
+            <div data-reveal-stagger class="mt-10 grid gap-4 sm:grid-cols-3">
+                @foreach ([1, 2, 3] as $n)
+                    <x-web.placeholder class="aspect-square" :label="'Galeri '.$n" />
+                @endforeach
+            </div>
+        </div>
+
+        <aside data-reveal class="h-fit border border-t-4 border-black-soft/10 border-t-brand bg-white p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand">Informasi</p>
+            <dl class="mt-6 space-y-5 text-sm">
+                @foreach (['Bidang Usaha' => $company['sector'], 'Berdiri' => '0000', 'Lokasi' => $brand['city'], 'Website' => 'www.lorem-ipsum.test'] as $label => $value)
+                    <div>
+                        <dt class="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">{{ $label }}</dt>
+                        <dd class="mt-1 font-semibold text-black-soft">{{ $value }}</dd>
+                    </div>
+                @endforeach
+            </dl>
+            <x-ui.button :href="route('contact')" class="mt-8 w-full">Hubungi Kami</x-ui.button>
+        </aside>
+    </div>
+</section>
+
+<section class="bg-gray-tint py-20 sm:py-24">
+    <div class="container-site">
+        <x-web.section-title eyebrow="Unit Usaha Lainnya" title="Lorem ipsum dolor" />
+        <div data-reveal-stagger class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            @foreach (collect($companies)->where('slug', '!=', $company['slug'])->take(3) as $other)
+                <x-web.company-card :company="$other" />
+            @endforeach
+        </div>
+    </div>
+</section>
+@endsection
