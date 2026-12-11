@@ -25,7 +25,7 @@ return [
 
     'navigation' => [
         ['label' => 'Beranda', 'route' => 'home', 'match' => 'home'],
-        ['label' => 'Tentang Kami', 'route' => 'about', 'match' => 'about'],
+        ['label' => 'Tentang', 'route' => 'about', 'match' => 'about'],
         ['label' => 'Unit Usaha', 'route' => 'companies', 'match' => 'companies*', 'mega' => true],
         ['label' => 'Portofolio', 'route' => 'portfolio', 'match' => 'portfolio*'],
         // cta: tampil sebagai tombol di kanan navbar desktop, bukan tautan menu biasa.
