@@ -46,7 +46,7 @@
 <section class="py-20 sm:py-24">
     <div class="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div data-reveal class="relative">
-            <x-web.placeholder class="aspect-[4/3]" label="Foto tentang kami" />
+            <x-web.placeholder class="rounded-sm aspect-[4/3]" label="Foto tentang kami" />
         </div>
         <div>
             <x-web.section-title eyebrow="Tentang Kami" title="Lorem ipsum dolor sit amet consectetur">{{ $lorem }}</x-web.section-title>
@@ -65,7 +65,7 @@
 <section class="bg-gray-tint py-20 sm:py-24">
     <div class="container-site">
         <x-web.section-title eyebrow="Unit Usaha Kami" title="Lorem ipsum dolor sit amet" center>{{ $lorem }}</x-web.section-title>
-        <div data-reveal-stagger class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div data-reveal-stagger class="mt-12 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             @foreach ($companies as $company)
                 <x-web.company-card :company="$company" />
             @endforeach
