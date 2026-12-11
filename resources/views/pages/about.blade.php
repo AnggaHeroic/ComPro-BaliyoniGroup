@@ -1,4 +1,4 @@
-@extends('layouts.public', ['title' => 'Tentang Kami'])
+@extends('layouts.public', ['title' => 'Tentang'])
 
 @section('content')
 <x-web.page-header eyebrow="Tentang Kami" title="Lorem ipsum dolor sit amet">{{ $lorem }}</x-web.page-header>
