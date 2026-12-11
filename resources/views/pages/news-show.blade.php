@@ -6,7 +6,7 @@
 <article class="py-16 sm:py-20">
     <div class="container-site">
         <div class="mx-auto max-w-3xl">
-            <x-web.placeholder class="aspect-[16/9]" :label="$post['title']" />
+            <x-web.placeholder class="rounded-sm aspect-[16/9]" :label="$post['title']" />
             <div data-reveal class="mt-10 space-y-5 text-base leading-8 text-muted">
                 <p>{{ $lorem }}</p>
                 <p>{{ $lorem }} {{ $lorem }}</p>

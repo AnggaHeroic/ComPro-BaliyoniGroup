@@ -7,7 +7,7 @@
     <div class="container-site">
         {{-- Berita utama --}}
         @php($featured = $posts[0])
-        <a href="{{ route('news.show', $featured['slug']) }}" data-reveal class="group grid overflow-hidden border border-black-soft/10 border-t-4 border-t-brand bg-white transition-shadow hover:shadow-[0_16px_32px_rgb(0_0_0/0.10)] lg:grid-cols-2">
+        <a href="{{ route('news.show', $featured['slug']) }}" data-reveal class="group grid overflow-hidden rounded-sm border border-black-soft/10 bg-white shadow-sm transition-shadow hover:shadow-[0_16px_32px_rgb(0_0_0/0.10)] lg:grid-cols-2">
             <x-web.placeholder class="aspect-[16/10] lg:aspect-auto lg:min-h-80" :label="$featured['title']" />
             <div class="flex flex-col justify-center p-8 sm:p-10">
                 <div class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em]">

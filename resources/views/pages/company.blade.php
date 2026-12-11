@@ -6,21 +6,21 @@
 <section class="py-20 sm:py-24">
     <div class="container-site grid gap-12 lg:grid-cols-3 lg:gap-16">
         <div class="lg:col-span-2">
-            <x-web.placeholder class="aspect-[16/9]" :label="$company['name']" />
+            <x-web.placeholder class="rounded-sm aspect-[16/9]" :label="$company['name']" />
             <div data-reveal class="mt-10">
                 <h2 class="text-2xl font-black tracking-tight text-black-soft">Lorem ipsum dolor sit amet</h2>
                 <span class="mt-4 block h-0.5 w-10 bg-brand-bright" aria-hidden="true"></span>
                 <p class="mt-5 text-base leading-relaxed text-muted">{{ $lorem }}</p>
                 <p class="mt-4 text-base leading-relaxed text-muted">{{ $lorem }}</p>
             </div>
-            <div data-reveal-stagger class="mt-10 grid gap-4 sm:grid-cols-3">
+            <div data-reveal-stagger class="mt-8 grid grid-cols-3 gap-2 sm:mt-10 sm:gap-4">
                 @foreach ([1, 2, 3] as $n)
-                    <x-web.placeholder class="aspect-square" :label="'Galeri '.$n" />
+                    <x-web.placeholder class="rounded-sm aspect-square" :label="'Galeri '.$n" />
                 @endforeach
             </div>
         </div>
 
-        <aside data-reveal class="h-fit border border-t-4 border-black-soft/10 border-t-brand bg-white p-8">
+        <aside data-reveal class="h-fit rounded-sm border border-black-soft/10 bg-white shadow-sm p-8">
             <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand">Informasi</p>
             <dl class="mt-6 space-y-5 text-sm">
                 @foreach (['Bidang Usaha' => $company['sector'], 'Berdiri' => '0000', 'Lokasi' => $brand['city'], 'Website' => 'www.lorem-ipsum.test'] as $label => $value)
@@ -38,7 +38,7 @@
 <section class="bg-gray-tint py-20 sm:py-24">
     <div class="container-site">
         <x-web.section-title eyebrow="Unit Usaha Lainnya" title="Lorem ipsum dolor" />
-        <div data-reveal-stagger class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div data-reveal-stagger class="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             @foreach (collect($companies)->where('slug', '!=', $company['slug'])->take(3) as $other)
                 <x-web.company-card :company="$other" />
             @endforeach

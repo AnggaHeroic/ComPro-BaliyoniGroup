@@ -15,11 +15,11 @@
                     </div>
                 </div>
             @endforeach
-            <x-web.placeholder class="aspect-[4/3]" label="Peta lokasi" />
+            <x-web.placeholder class="rounded-sm aspect-[4/3]" label="Peta lokasi" />
         </div>
 
         {{-- Form tampilan saja (mockup), belum terhubung ke backend. --}}
-        <form data-reveal onsubmit="return false" class="border border-t-4 border-black-soft/10 border-t-brand bg-white p-6 sm:p-10 lg:col-span-3">
+        <form data-reveal onsubmit="return false" class="rounded-sm border border-black-soft/10 bg-white shadow-sm p-6 sm:p-10 lg:col-span-3">
             <h2 class="text-2xl font-black tracking-tight text-black-soft">Lorem ipsum dolor sit</h2>
             <div class="mt-8 grid gap-5 sm:grid-cols-2">
                 @foreach (['Nama', 'Email', 'Telepon', 'Subjek'] as $field)

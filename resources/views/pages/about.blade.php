@@ -10,7 +10,7 @@
             <p data-reveal class="mt-4 text-base leading-relaxed text-muted">{{ $lorem }}</p>
         </div>
         <div data-reveal class="relative">
-            <x-web.placeholder class="aspect-[4/3]" label="Foto profil perusahaan" />
+            <x-web.placeholder class="rounded-sm aspect-[4/3]" label="Foto profil perusahaan" />
         </div>
     </div>
 </section>
@@ -18,7 +18,7 @@
 <section class="bg-gray-tint py-20 sm:py-24">
     <div class="container-site grid gap-6 md:grid-cols-2">
         @foreach (['Visi', 'Misi'] as $heading)
-            <div data-reveal class="border border-t-4 border-black-soft/10 border-t-brand bg-white p-8 sm:p-10">
+            <div data-reveal class="rounded-sm border border-black-soft/10 bg-white shadow-sm p-8 sm:p-10">
                 <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand">{{ $heading }}</p>
                 <h3 class="mt-3 text-2xl font-black tracking-tight text-black-soft">Lorem ipsum dolor sit amet</h3>
                 <p class="mt-4 text-base leading-relaxed text-muted">{{ $lorem }}</p>
@@ -62,7 +62,7 @@
     <div class="container-site">
         <x-web.section-title eyebrow="Struktur Grup" title="Lorem ipsum dolor sit" center>{{ $lorem }}</x-web.section-title>
         <div data-reveal class="mx-auto mt-12 max-w-4xl">
-            <div class="mx-auto w-fit border border-t-4 border-black-soft/10 border-t-brand bg-white px-8 py-4 text-center">
+            <div class="mx-auto w-fit rounded-sm border border-black-soft/10 bg-white shadow-sm px-8 py-4 text-center">
                 <p class="font-display text-lg font-black text-black-soft">{{ $brand['name'] }}</p>
                 <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Holding</p>
             </div>
@@ -86,7 +86,7 @@
         <x-web.section-title eyebrow="Pimpinan" title="Lorem ipsum dolor" />
         <div data-reveal-stagger class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($people as $person)
-                <div class="group border border-black-soft/10 border-t-4 border-t-black-soft bg-white transition-all duration-300 hover:-translate-y-1 hover:border-t-brand hover:shadow-[0_16px_32px_rgb(0_0_0/0.10)]">
+                <div class="group overflow-hidden rounded-sm border border-black-soft/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_16px_32px_rgb(0_0_0/0.10)]">
                     <x-web.placeholder class="aspect-[4/5]" :label="'Foto '.$person['name']" />
                     <div class="p-6">
                         <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">{{ $person['position'] }}</p>
