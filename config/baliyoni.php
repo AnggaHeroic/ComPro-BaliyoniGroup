@@ -21,6 +21,11 @@ return [
         'mobile' => '+62 800-0000-0000',
         'email' => 'lorem@ipsum.test',
         'address' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit No. 00',
+        'hours' => [
+            ['day' => 'Senin - Jumat', 'time' => '00.00 - 00.00'],
+            ['day' => 'Sabtu', 'time' => '00.00 - 00.00'],
+            ['day' => 'Minggu & hari libur', 'time' => 'Tutup'],
+        ],
     ],
 
     'navigation' => [
@@ -39,12 +44,12 @@ return [
     ],
 
     'companies' => [
-        ['slug' => 'lorem-ipsum-satu', 'name' => 'Lorem Ipsum Satu', 'sector' => 'Dolor Sit', 'icon' => 'layers'],
-        ['slug' => 'dolor-sit-dua', 'name' => 'Dolor Sit Dua', 'sector' => 'Amet Consectetur', 'icon' => 'home'],
-        ['slug' => 'amet-tiga', 'name' => 'Amet Tiga', 'sector' => 'Adipiscing Elit', 'icon' => 'briefcase'],
-        ['slug' => 'consectetur-empat', 'name' => 'Consectetur Empat', 'sector' => 'Sed Eiusmod', 'icon' => 'grid'],
-        ['slug' => 'adipiscing-lima', 'name' => 'Adipiscing Lima', 'sector' => 'Tempor Incididunt', 'icon' => 'shield'],
-        ['slug' => 'elit-enam', 'name' => 'Elit Enam', 'sector' => 'Labore Dolore', 'icon' => 'monitor'],
+        ['slug' => 'lorem-ipsum-satu', 'name' => 'Lorem Ipsum Satu', 'sector' => 'Dolor Sit', 'icon' => 'layers', 'phone' => '(000) 000-0000', 'email' => 'lorem-ipsum-satu@lorem-ipsum.test'],
+        ['slug' => 'dolor-sit-dua', 'name' => 'Dolor Sit Dua', 'sector' => 'Amet Consectetur', 'icon' => 'home', 'phone' => '(000) 000-0000', 'email' => 'dolor-sit-dua@lorem-ipsum.test'],
+        ['slug' => 'amet-tiga', 'name' => 'Amet Tiga', 'sector' => 'Adipiscing Elit', 'icon' => 'briefcase', 'phone' => '(000) 000-0000', 'email' => 'amet-tiga@lorem-ipsum.test'],
+        ['slug' => 'consectetur-empat', 'name' => 'Consectetur Empat', 'sector' => 'Sed Eiusmod', 'icon' => 'grid', 'phone' => '(000) 000-0000', 'email' => 'consectetur-empat@lorem-ipsum.test'],
+        ['slug' => 'adipiscing-lima', 'name' => 'Adipiscing Lima', 'sector' => 'Tempor Incididunt', 'icon' => 'shield', 'phone' => '(000) 000-0000', 'email' => 'adipiscing-lima@lorem-ipsum.test'],
+        ['slug' => 'elit-enam', 'name' => 'Elit Enam', 'sector' => 'Labore Dolore', 'icon' => 'monitor', 'phone' => '(000) 000-0000', 'email' => 'elit-enam@lorem-ipsum.test'],
     ],
 
     'stats' => [

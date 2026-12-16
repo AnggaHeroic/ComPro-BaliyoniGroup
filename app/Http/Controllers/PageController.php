@@ -11,6 +11,8 @@ class PageController extends Controller
         return view('pages.home', [
             'stats' => config('baliyoni.stats'),
             'values' => config('baliyoni.values'),
+            'projects' => array_slice(config('baliyoni.projects'), 0, 3),
+            'posts' => array_slice(config('baliyoni.news'), 0, 3),
         ]);
     }
 
