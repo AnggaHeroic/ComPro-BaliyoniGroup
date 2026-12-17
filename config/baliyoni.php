@@ -40,16 +40,15 @@ return [
     // Halaman opsional: belum masuk menu utama, hanya ditautkan dari footer. Keputusan ada pada atasan.
     'footer_links' => [
         ['label' => 'Berita', 'route' => 'news'],
-        ['label' => 'Karier', 'route' => 'careers'],
     ],
 
     'companies' => [
-        ['slug' => 'lorem-ipsum-satu', 'name' => 'Lorem Ipsum Satu', 'sector' => 'Dolor Sit', 'icon' => 'layers', 'phone' => '(000) 000-0000', 'email' => 'lorem-ipsum-satu@lorem-ipsum.test'],
-        ['slug' => 'dolor-sit-dua', 'name' => 'Dolor Sit Dua', 'sector' => 'Amet Consectetur', 'icon' => 'home', 'phone' => '(000) 000-0000', 'email' => 'dolor-sit-dua@lorem-ipsum.test'],
-        ['slug' => 'amet-tiga', 'name' => 'Amet Tiga', 'sector' => 'Adipiscing Elit', 'icon' => 'briefcase', 'phone' => '(000) 000-0000', 'email' => 'amet-tiga@lorem-ipsum.test'],
-        ['slug' => 'consectetur-empat', 'name' => 'Consectetur Empat', 'sector' => 'Sed Eiusmod', 'icon' => 'grid', 'phone' => '(000) 000-0000', 'email' => 'consectetur-empat@lorem-ipsum.test'],
-        ['slug' => 'adipiscing-lima', 'name' => 'Adipiscing Lima', 'sector' => 'Tempor Incididunt', 'icon' => 'shield', 'phone' => '(000) 000-0000', 'email' => 'adipiscing-lima@lorem-ipsum.test'],
-        ['slug' => 'elit-enam', 'name' => 'Elit Enam', 'sector' => 'Labore Dolore', 'icon' => 'monitor', 'phone' => '(000) 000-0000', 'email' => 'elit-enam@lorem-ipsum.test'],
+        ['slug' => 'lorem-ipsum-satu', 'name' => 'Lorem Ipsum Satu', 'sector' => 'Dolor Sit', 'phone' => '(000) 000-0000', 'email' => 'lorem-ipsum-satu@lorem-ipsum.test', 'website' => 'https://lorem-ipsum-satu.lorem-ipsum.test'],
+        ['slug' => 'dolor-sit-dua', 'name' => 'Dolor Sit Dua', 'sector' => 'Amet Consectetur', 'phone' => '(000) 000-0000', 'email' => 'dolor-sit-dua@lorem-ipsum.test', 'website' => 'https://dolor-sit-dua.lorem-ipsum.test'],
+        ['slug' => 'amet-tiga', 'name' => 'Amet Tiga', 'sector' => 'Adipiscing Elit', 'phone' => '(000) 000-0000', 'email' => 'amet-tiga@lorem-ipsum.test', 'website' => 'https://amet-tiga.lorem-ipsum.test'],
+        ['slug' => 'consectetur-empat', 'name' => 'Consectetur Empat', 'sector' => 'Sed Eiusmod', 'phone' => '(000) 000-0000', 'email' => 'consectetur-empat@lorem-ipsum.test', 'website' => 'https://consectetur-empat.lorem-ipsum.test'],
+        ['slug' => 'adipiscing-lima', 'name' => 'Adipiscing Lima', 'sector' => 'Tempor Incididunt', 'phone' => '(000) 000-0000', 'email' => 'adipiscing-lima@lorem-ipsum.test', 'website' => 'https://adipiscing-lima.lorem-ipsum.test'],
+        ['slug' => 'elit-enam', 'name' => 'Elit Enam', 'sector' => 'Labore Dolore', 'phone' => '(000) 000-0000', 'email' => 'elit-enam@lorem-ipsum.test', 'website' => 'https://elit-enam.lorem-ipsum.test'],
     ],
 
     'stats' => [
