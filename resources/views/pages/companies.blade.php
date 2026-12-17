@@ -5,9 +5,9 @@
 
 <section class="bg-gray-tint py-20 sm:py-24">
     <div class="container-site">
-        <div data-reveal-stagger class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div data-reveal-stagger class="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             @foreach ($companies as $company)
-                <x-web.company-card :company="$company" />
+                <x-web.company-card :company="$company" size="medium" />
             @endforeach
         </div>
     </div>
