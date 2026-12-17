@@ -4,6 +4,9 @@
 {{-- Hero --}}
 <section class="relative isolate flex min-h-[max(100vh,100dvh)] items-center overflow-hidden bg-black-deep text-white">
     {{-- Foto latar hero (placeholder): ganti dengan <img class="absolute inset-0 -z-30 size-full object-cover"> + lapisan gelap bila foto tersedia. --}}
+    {{-- SEMENTARA (uji hero): foto placeholder + lapisan gelap. Hapus dua baris di bawah dan file public/images/placeholder-hero.svg setelah pengujian. --}}
+    <img src="{{ asset('images/placeholder-hero.svg') }}" alt="" class="absolute inset-0 -z-30 size-full object-cover" aria-hidden="true">
+    <div class="absolute inset-0 -z-20 bg-black-deep/65" aria-hidden="true"></div>
     <div class="absolute inset-x-0 top-0 -z-20 h-44 bg-linear-to-b from-black-deep/80 to-transparent" aria-hidden="true"></div>
     <div class="container-site py-28 text-center sm:py-32">
         <div data-hero class="mx-auto flex max-w-4xl flex-col items-center">

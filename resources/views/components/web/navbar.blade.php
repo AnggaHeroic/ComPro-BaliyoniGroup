@@ -87,9 +87,15 @@
             <ul class="grid grid-cols-3 gap-x-6 gap-y-1">
                 @foreach ($companies as $company)
                     <li>
-                        <a href="{{ route('companies.show', $company['slug']) }}" class="flex items-center gap-3 border-l-2 border-transparent py-2.5 pl-3 text-[0.9rem] leading-snug text-black-soft transition-colors hover:border-brand hover:text-brand">
-                            <x-ui.icon :name="$company['icon']" class="size-4 shrink-0 text-brand" />
-                            {{ $company['name'] }}
+                        <a href="{{ route('companies.show', $company['slug']) }}" class="group/unit flex items-center gap-3 border-l-2 border-transparent py-2 pl-3 text-black-soft transition-colors hover:border-brand">
+                            {{-- AREA LOGO UNIT USAHA (placeholder). Ganti kotak "Logo" dengan <img class="max-h-full max-w-full object-contain"> bila tersedia. --}}
+                            <span role="img" aria-label="Logo {{ $company['name'] }}" class="flex size-10 shrink-0 items-center justify-center rounded-sm border border-black-soft/10 bg-white p-1">
+                                <span class="flex size-full items-center justify-center rounded-[1px] border border-dashed border-black-soft/25 text-[7px] font-bold uppercase tracking-wider text-muted">Logo</span>
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block truncate text-[0.9rem] font-semibold leading-snug transition-colors group-hover/unit:text-brand">{{ $company['name'] }}</span>
+                                <span class="block truncate text-xs text-muted">{{ $company['sector'] }}</span>
+                            </span>
                         </a>
                     </li>
                 @endforeach
