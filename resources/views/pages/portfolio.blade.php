@@ -5,8 +5,7 @@
 
 <section class="py-20 sm:py-24" x-data="{ unit: 'all' }">
     <div class="container-site">
-        {{-- Filter per unit usaha (tanpa muat ulang halaman). --}}
-        {{-- Ponsel: dropdown buatan sendiri (daftar muncul di dalam halaman, bukan pemilih bawaan browser). --}}
+        {{-- Filter per unit usaha (tanpa muat ulang halaman). Ponsel: dropdown buatan sendiri (daftar muncul di dalam halaman, bukan pemilih bawaan browser). --}}
         <div data-reveal class="relative sm:hidden" x-data="{ open: false, names: @js(collect($companies)->pluck('name', 'slug')) }"
              @click.outside="open = false" @keydown.escape="open = false">
             <p id="filter-unit-label" class="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-brand">Filter unit usaha</p>
@@ -37,11 +36,11 @@
         <div data-reveal class="hidden flex-wrap gap-2 sm:flex">
             <button type="button" @click="unit = 'all'" :aria-pressed="unit === 'all'"
                     :class="unit === 'all' ? 'border-black-soft bg-black-soft text-white' : 'border-black-soft/20 text-black-soft hover:border-brand hover:text-brand'"
-                    class="border px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] transition-colors border-black-soft bg-black-soft text-white">Semua</button>
+                    class="border px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] transition-colors">Semua</button>
             @foreach ($companies as $company)
                 <button type="button" @click="unit = '{{ $company['slug'] }}'" :aria-pressed="unit === '{{ $company['slug'] }}'"
                         :class="unit === '{{ $company['slug'] }}' ? 'border-black-soft bg-black-soft text-white' : 'border-black-soft/20 text-black-soft hover:border-brand hover:text-brand'"
-                        class="border px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] transition-colors border-black-soft/20 text-black-soft hover:border-brand hover:text-brand">{{ $company['name'] }}</button>
+                        class="border px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] transition-colors">{{ $company['name'] }}</button>
             @endforeach
         </div>
 

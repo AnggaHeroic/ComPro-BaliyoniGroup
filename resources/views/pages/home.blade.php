@@ -73,6 +73,36 @@
     </div>
 </section>
 
+{{-- Portofolio pilihan --}}
+<section class="py-20 sm:py-24">
+    <div class="container-site">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <x-web.section-title eyebrow="Portofolio" title="Lorem ipsum dolor sit" class="mx-0">{{ $lorem }}</x-web.section-title>
+            <x-ui.button :href="route('portfolio')" variant="outline" class="shrink-0 self-start sm:self-auto">
+                Lihat Semua
+                <x-ui.icon name="arrow-right" class="size-4" />
+            </x-ui.button>
+        </div>
+        <div data-reveal-stagger class="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+            @foreach ($projects as $project)
+                <x-web.project-card :project="$project" :unit-name="collect($companies)->firstWhere('slug', $project['unit'])['name']" ratio="aspect-[16/9] sm:aspect-[4/3]" />
+            @endforeach
+        </div>
+    </div>
+</section>
+
+{{-- Mitra / klien (logo placeholder) --}}
+<section class="bg-gray-tint py-14 sm:py-16">
+    <div class="container-site">
+        <p data-reveal class="text-center text-xs font-bold uppercase tracking-[0.25em] text-muted">Dipercaya oleh</p>
+        <div data-reveal-stagger class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
+            @foreach (range(1, 6) as $n)
+                <div class="flex h-20 items-center justify-center rounded-sm border border-black-soft/10 bg-white text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400">Logo Mitra</div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
 {{-- Nilai --}}
 <section class="relative isolate overflow-hidden bg-black-soft py-20 text-white sm:py-24">
     <div class="container-site">
@@ -86,6 +116,24 @@
                     <h3 class="mt-6 text-lg font-bold">{{ $value['title'] }}</h3>
                     <p class="mt-3 text-sm leading-7 text-white/65">{{ \Illuminate\Support\Str::limit($lorem, 70) }}</p>
                 </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+{{-- Berita terbaru --}}
+<section class="py-20 sm:py-24">
+    <div class="container-site">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <x-web.section-title eyebrow="Berita" title="Lorem ipsum dolor sit" class="mx-0">{{ $lorem }}</x-web.section-title>
+            <x-ui.button :href="route('news')" variant="outline" class="shrink-0 self-start sm:self-auto">
+                Lihat Semua
+                <x-ui.icon name="arrow-right" class="size-4" />
+            </x-ui.button>
+        </div>
+        <div data-reveal-stagger class="mt-12 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+            @foreach ($posts as $post)
+                <x-web.news-card :post="$post" />
             @endforeach
         </div>
     </div>
