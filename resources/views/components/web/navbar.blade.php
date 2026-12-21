@@ -103,68 +103,78 @@
         </div>
     </div>
 
-    {{-- Sidebar mobile. --}}
+    {{-- Sidebar mobile: panel geser dari kiri (easing lembut), item masuk berurutan, submenu membuka dengan transisi tinggi, geser ke kiri untuk menutup. --}}
     <div x-show="menu" x-cloak @click="menu = false" aria-hidden="true"
-         x-transition:enter="transition-opacity duration-300 ease-out" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
-         x-transition:leave="transition-opacity duration-200 ease-in" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
-         class="fixed inset-0 z-40 bg-black-deep/70 backdrop-blur-[2px] lg:hidden"></div>
+         x-transition:enter="transition-opacity duration-400 ease-out" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+         x-transition:leave="transition-opacity duration-250 ease-in" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+         class="fixed inset-0 z-40 bg-black-deep/70 backdrop-blur-sm lg:hidden"></div>
 
     <nav id="menu-mobile" x-show="menu" x-cloak aria-label="Navigasi seluler"
+         x-data="{ tx: 0 }" @touchstart.passive="tx = $event.touches[0].clientX"
+         @touchend.passive="if (tx - $event.changedTouches[0].clientX > 70) menu = false"
          x-effect="document.body.classList.toggle('overflow-hidden', menu)"
          @click="if ($event.target.closest('a')) menu = false"
-         x-transition:enter="transition-transform duration-300 ease-out" x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0"
-         x-transition:leave="transition-transform duration-200 ease-in" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full"
-         class="fixed inset-y-0 left-0 isolate z-50 flex w-[85%] max-w-sm flex-col overflow-hidden border-t-4 border-brand bg-black-soft text-white shadow-[8px_0_32px_rgb(0_0_0/0.4)] lg:hidden">
-        <div class="flex h-16 shrink-0 items-center justify-between border-b border-white/10 pl-5 pr-2">
-            <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-2.5" aria-label="{{ $brand['name'] }} — Beranda">
-                <x-web.logo size="size-9" />
+         x-transition:enter="transition-transform duration-400 ease-[cubic-bezier(0.32,0.72,0,1)]" x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0"
+         x-transition:leave="transition-transform duration-250 ease-in" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full"
+         class="fixed inset-y-0 left-0 isolate z-50 flex w-[86%] max-w-[22rem] flex-col overflow-hidden border-r border-t-4 border-r-white/10 border-t-brand bg-black-soft text-white shadow-[12px_0_40px_rgb(0_0_0/0.5)] will-change-transform lg:hidden">
+        <div class="flex h-[4.5rem] shrink-0 items-center justify-between border-b border-white/10 pl-5 pr-3">
+            <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-3" aria-label="{{ $brand['name'] }} — Beranda">
+                <x-web.logo size="size-10" />
                 <x-web.wordmark tone="light" class="!text-base" />
             </a>
-            <button type="button" @click="menu = false" class="inline-flex size-11 shrink-0 items-center justify-center text-white/70 transition-colors hover:text-white">
+            <button type="button" @click="menu = false" class="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white">
                 <span class="sr-only">Tutup menu navigasi</span>
-                <x-ui.icon name="close" class="size-6" />
+                <x-ui.icon name="close" class="size-5" />
             </button>
         </div>
 
-        <p class="shrink-0 px-5 pt-7 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-bright">Menu</p>
-        <ul class="flex-1 overflow-y-auto overscroll-contain pb-4 pt-3">
+        <ul class="flex-1 overflow-y-auto overscroll-contain py-3">
             @foreach ($navigation as $item)
                 @php($current = request()->routeIs(...(array) $item['match']))
-                <li class="border-b border-white/10" @if (($item['mega'] ?? false) || ($item['children'] ?? false)) x-data="{ open: {{ $current ? 'true' : 'false' }} }" @endif>
-                    @if (($item['mega'] ?? false) || ($item['children'] ?? false))
-                        <div class="flex items-center justify-between">
+                @php($hasSub = ($item['mega'] ?? false) || ($item['children'] ?? false))
+                <li class="menu-item border-b border-white/[0.07]" style="--d: {{ 120 + $loop->index * 50 }}ms" @if ($hasSub) x-data="{ open: {{ $current ? 'true' : 'false' }} }" @endif>
+                    @if ($hasSub)
+                        <div class="flex items-center">
                             <a href="{{ route($item['route']) }}" @if ($current) aria-current="page" @endif
-                               class="flex flex-1 items-center border-l-2 border-transparent py-4 pl-5 font-display text-lg font-bold tracking-tight text-white/80 transition-colors hover:text-white aria-[current=page]:border-brand-bright aria-[current=page]:bg-white/[0.06] aria-[current=page]:text-white">
+                               class="group flex min-h-14 flex-1 items-center border-l-2 border-transparent pl-5 font-display text-[1.05rem] font-bold tracking-tight text-white/75 transition-colors hover:text-white aria-[current=page]:border-brand-bright aria-[current=page]:bg-white/[0.05] aria-[current=page]:text-white">
                                 <span>{{ $item['label'] }}</span>
                             </a>
                             <button type="button" @click="open = ! open" :aria-expanded="open" aria-expanded="false"
-                                    class="mr-2 inline-flex size-11 items-center justify-center text-white/60 transition-colors hover:text-white aria-expanded:text-brand-bright">
-                                <span class="sr-only">Tampilkan daftar unit usaha</span>
-                                <svg class="size-4 transition-transform in-aria-expanded:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                                    class="mr-2 inline-flex size-11 items-center justify-center rounded-full text-white/55 transition-colors hover:bg-white/10 hover:text-white aria-expanded:text-brand-bright">
+                                <span class="sr-only">Tampilkan submenu {{ $item['label'] }}</span>
+                                <svg class="size-4 transition-transform duration-300 in-aria-expanded:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                             </button>
                         </div>
-                        <ul x-show="open" x-cloak x-transition.opacity.duration.200ms class="mb-3 ml-5 border-l-2 border-white/15">
-                            @if ($item['children'] ?? false)
-                                @foreach ($item['children'] as $child)
-                                    <li><a href="{{ route($child['route']) }}" class="block py-2.5 pl-5 text-sm text-white/60 transition-colors hover:text-white">{{ $child['label'] }}</a></li>
-                                @endforeach
-                            @else
-                                @foreach ($companies as $company)
-                                    <li><a href="{{ route('companies.show', $company['slug']) }}" class="block py-2.5 pl-5 text-sm text-white/60 transition-colors hover:text-white">{{ $company['name'] }}</a></li>
-                                @endforeach
-                            @endif
-                        </ul>
+                        {{-- Tinggi dianimasikan lewat grid-rows 0fr ke 1fr agar submenu membuka mulus tanpa ukuran tetap. --}}
+                        <div class="grid transition-[grid-template-rows] duration-300 ease-out" :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'" :inert="! open">
+                            <ul class="min-h-0 overflow-hidden">
+                                @if ($item['children'] ?? false)
+                                    @foreach ($item['children'] as $child)
+                                        <li><a href="{{ route($child['route']) }}" class="block py-3 pl-8 text-sm text-white/60 transition-colors hover:text-white">{{ $child['label'] }}</a></li>
+                                    @endforeach
+                                @else
+                                    @foreach ($companies as $company)
+                                        <li><a href="{{ route('companies.show', $company['slug']) }}" class="block py-3 pl-8 text-sm text-white/60 transition-colors hover:text-white">{{ $company['name'] }}</a></li>
+                                    @endforeach
+                                @endif
+                                <li class="h-2" aria-hidden="true"></li>
+                            </ul>
+                        </div>
                     @else
                         <a href="{{ route($item['route']) }}" @if ($current) aria-current="page" @endif
-                           class="group flex items-center justify-between border-l-2 border-transparent py-4 pl-5 pr-5 font-display text-lg font-bold tracking-tight text-white/80 transition-colors hover:text-white aria-[current=page]:border-brand-bright aria-[current=page]:bg-white/[0.06] aria-[current=page]:text-white">
-                            <span>{{ $item['label'] }}</span><x-ui.icon name="arrow-right" class="size-4 text-white/25 transition-all group-hover:translate-x-1 group-hover:text-brand-bright" />
+                           class="group flex min-h-14 items-center border-l-2 border-transparent pl-5 pr-5 font-display text-[1.05rem] font-bold tracking-tight text-white/75 transition-colors hover:text-white aria-[current=page]:border-brand-bright aria-[current=page]:bg-white/[0.05] aria-[current=page]:text-white">
+                            <span class="flex-1">{{ $item['label'] }}</span>
                         </a>
                     @endif
                 </li>
             @endforeach
         </ul>
 
-        <div class="shrink-0 border-t border-white/10 p-5">
+        <div class="menu-item shrink-0 border-t border-white/10 bg-black-deep/60 p-5" style="--d: {{ 120 + count($navigation) * 50 }}ms">
+            <div class="mb-4 space-y-2 text-xs text-white/55">
+                <p class="flex items-center gap-2.5"><x-ui.icon name="phone" class="size-3.5 shrink-0 text-brand-bright" />{{ $contact['phone'] }}</p>
+                <p class="flex items-center gap-2.5"><x-ui.icon name="mail" class="size-3.5 shrink-0 text-brand-bright" /><span class="break-all">{{ $contact['email'] }}</span></p>
+            </div>
             <x-ui.button :href="route('contact')" class="w-full uppercase tracking-wider">
                 Hubungi Kami
                 <x-ui.icon name="arrow-right" class="size-4" />

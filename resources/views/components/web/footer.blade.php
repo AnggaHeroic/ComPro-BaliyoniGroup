@@ -1,7 +1,7 @@
 {{-- Footer hitam pekat dengan garis merah di atas. Layout diadaptasi dari PT Baliyoni Saguna; isi masih placeholder. --}}
 <footer class="border-t-4 border-brand bg-black-deep text-white/70">
-    <div class="container-site grid gap-10 py-12 sm:gap-12 sm:py-16 lg:grid-cols-12 lg:gap-16">
-        <div class="lg:col-span-4">
+    <div class="container-site grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:gap-x-10 sm:gap-y-12 sm:py-16 lg:grid-cols-12 lg:gap-16">
+        <div class="col-span-2 lg:col-span-4">
             <div class="flex items-center gap-3">
                 <x-web.logo size="size-14" />
                 <x-web.wordmark tone="light" size="lg" />
@@ -29,7 +29,7 @@
             </ul>
         </nav>
 
-        <div class="lg:col-span-3">
+        <div class="col-span-2 lg:col-span-3">
             <h2 class="font-sans text-xs font-bold uppercase tracking-[0.2em] text-white">Kontak</h2>
             <span class="mt-3 block h-0.5 w-8 bg-brand-bright" aria-hidden="true"></span>
             <address class="mt-5 space-y-4 text-sm not-italic">
