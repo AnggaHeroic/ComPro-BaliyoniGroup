@@ -1,6 +1,6 @@
 {{-- Header halaman dalam (non-beranda). Props: eyebrow, title, image (URL foto latar, opsional; tanpa foto = hitam polos). Slot = deskripsi. Slot opsional "logo" = area logo di kanan (desktop), di bawah teks pada mobile. --}}
-@props(['eyebrow' => null, 'title', 'logo' => null, 'image' => null])
-<section class="relative isolate overflow-hidden bg-black-deep pb-16 pt-32 text-white sm:pb-20 sm:pt-40">
+@props(['eyebrow' => null, 'title', 'logo' => null, 'image' => null, 'compact' => false])
+<section @class(['relative isolate overflow-hidden bg-black-deep text-white', 'pb-10 pt-24 sm:pb-12 sm:pt-28' => $compact, 'pb-16 pt-32 sm:pb-20 sm:pt-40' => ! $compact])>
     {{-- SEMENTARA (uji hero): semua header memakai foto placeholder. Hapus baris @php di bawah beserta file public/images/placeholder-hero.svg setelah pengujian; tanpa foto hero kembali hitam polos. --}}
     @php($image ??= asset('images/placeholder-hero.svg'))
     @if ($image)
