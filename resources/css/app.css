@@ -94,3 +94,19 @@
         transform: none;
     }
 }
+
+/* Item sidebar mobile masuk berurutan (delay lewat --d). Animasi berulang tiap menu dibuka karena elemen berpindah dari display:none. */
+@keyframes menu-item-in {
+    from {
+        opacity: 0;
+        transform: translateX(-0.75rem);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@utility menu-item {
+    animation: menu-item-in 500ms cubic-bezier(0.32, 0.72, 0, 1) both;
+    animation-delay: var(--d, 0ms);
+}
