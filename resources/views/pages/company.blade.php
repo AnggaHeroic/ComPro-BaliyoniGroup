@@ -5,11 +5,11 @@
     // Website bersifat opsional: bagian terkait hanya tampil jika unit usaha punya website.
     $website = $company['website'] ?? null;
 @endphp
-<x-web.page-header :eyebrow="$company['sector']" :title="$company['name']" :image="$company['image'] ?? null">
+<x-web.page-header :eyebrow="$company['sector']" :title="$company['name']" :image="$company['image'] ?? null" compact>
     {{ $lorem }}
     {{-- AREA LOGO UNIT USAHA (placeholder): kartu putih agar logo berwarna tetap terlihat. Ganti kotak "Logo" dengan <img class="max-h-full max-w-full object-contain"> bila tersedia. --}}
     <x-slot:logo>
-        <div role="img" aria-label="Logo {{ $company['name'] }}" class="flex size-32 items-center justify-center rounded-sm bg-white p-4 shadow-sm sm:size-40 lg:size-56 lg:p-6">
+        <div role="img" aria-label="Logo {{ $company['name'] }}" class="flex size-32 items-center justify-center rounded-sm bg-white p-4 shadow-sm sm:size-36 lg:size-40">
             <span class="flex size-full items-center justify-center rounded-sm border border-dashed border-black-soft/30 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-muted">Logo</span>
         </div>
     </x-slot:logo>
@@ -94,7 +94,9 @@
     <div class="container-site">
         <x-web.section-title eyebrow="Unit Usaha Lainnya" title="Lorem ipsum dolor" />
         <div data-reveal-stagger class="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-            @foreach (collect($companies)->where('slug', '!=', $company['slug'])->take(3) as $other)
+            {{-- Mulai dari unit sesudah unit ini lalu berputar, agar semua unit kebagian tampil. --}}
+            @php($index = collect($companies)->search(fn ($item) => $item['slug'] === $company['slug']))
+            @foreach (collect($companies)->slice($index + 1)->concat(collect($companies)->take($index))->take(3) as $other)
                 <x-web.company-card :company="$other" />
             @endforeach
         </div>
