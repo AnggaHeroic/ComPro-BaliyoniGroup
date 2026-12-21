@@ -93,18 +93,30 @@
 <section id="manajemen" class="py-20 sm:py-24">
     <div class="container-site">
         <x-web.section-title eyebrow="Struktur Grup" title="Lorem ipsum dolor sit" center>{{ $lorem }}</x-web.section-title>
-        <div data-reveal class="mx-auto mt-12 max-w-4xl">
+        {{-- Mobile (< md): batang tengah, unit 2 kolom (kiri-kanan) dengan cabang pendek ke batang; jumlah ganjil: unit terakhir di tengah tepat di bawah batang. Tiap baris dibungkus "md:contents" agar di desktop (md+) semua unit kembali menjadi satu grid 6 kolom dengan garis datar di atasnya. --}}
+        <div data-reveal class="mx-auto mt-10 max-w-4xl sm:mt-12">
             <div class="mx-auto w-fit rounded-sm border border-black-soft/10 bg-white px-8 py-4 text-center shadow-sm">
                 <p class="font-display text-lg font-black text-black-soft">{{ $brand['name'] }}</p>
                 <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Holding</p>
             </div>
-            <span class="mx-auto block h-8 w-0 border-l border-black-soft/25" aria-hidden="true"></span>
+            <span class="relative block h-5 md:hidden" aria-hidden="true"><span class="absolute inset-y-0 left-1/2 w-0 border-l border-black-soft/25"></span></span>
+            <span class="mx-auto hidden h-8 w-0 border-l border-black-soft/25 md:block" aria-hidden="true"></span>
             <div class="hidden h-0 border-t border-black-soft/25 md:mx-[calc((100%-2.5rem)/12)] md:block" aria-hidden="true"></div>
-            <div class="grid grid-cols-2 gap-3 md:mt-5 md:grid-cols-6 md:gap-2">
-                @foreach ($companies as $company)
-                    <div class="relative border border-black-soft/10 bg-gray-tint px-2 py-4 text-center md:mt-0">
-                        <span class="absolute -top-[21px] left-1/2 hidden h-5 w-0 border-l border-black-soft/25 md:block" aria-hidden="true"></span>
-                        <p class="text-xs font-bold leading-snug text-black-soft">{{ $company['name'] }}</p>
+            <div class="flex flex-col gap-3 md:mt-5 md:grid md:grid-cols-6 md:gap-2">
+                @foreach (collect($companies)->chunk(2) as $row)
+                    @php($single = $row->count() === 1)
+                    <div @class(['relative md:contents', 'grid grid-cols-2 gap-x-8' => ! $single, 'flex justify-center' => $single])>
+                        {{-- Batang tengah per baris: dari celah baris sebelumnya sampai tepi bawah baris (baris tunggal: berhenti di tepi atas kotak; baris genap terakhir: berhenti di cabang). --}}
+                        <span @class(['absolute left-1/2 -top-3 w-0 border-l border-black-soft/25 md:hidden', 'h-3' => $single, 'h-[calc(50%+0.75rem)]' => ! $single && $loop->last, 'h-[calc(100%+0.75rem)]' => ! $single && ! $loop->last]) aria-hidden="true"></span>
+                        @foreach ($row as $company)
+                            <div @class(['relative border border-black-soft/10 bg-gray-tint px-3 py-3.5 text-center md:px-2 md:py-4', 'w-[calc(50%-1rem)] md:w-auto' => $single])>
+                                @unless ($single)
+                                    <span @class(['absolute top-1/2 h-0 w-4 border-t border-black-soft/25 md:hidden', '-right-4' => $loop->first, '-left-4' => ! $loop->first]) aria-hidden="true"></span>
+                                @endunless
+                                <span class="absolute -top-[21px] left-1/2 hidden h-5 w-0 border-l border-black-soft/25 md:block" aria-hidden="true"></span>
+                                <p class="text-sm font-bold leading-snug text-black-soft md:text-xs">{{ $company['name'] }}</p>
+                            </div>
+                        @endforeach
                     </div>
                 @endforeach
             </div>
@@ -116,14 +128,15 @@
 <section class="bg-gray-tint py-20 sm:py-24">
     <div class="container-site">
         <x-web.section-title eyebrow="Pimpinan" title="Lorem ipsum dolor" />
-        <div data-reveal-stagger class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {{-- Flex-wrap + justify-center: jika jumlahnya ganjil, kartu terakhir berada di tengah. Lebar kartu: 2 kolom (mobile/tablet), 3 kolom (desktop). --}}
+        <div data-reveal-stagger class="mt-10 flex flex-wrap justify-center gap-3 sm:mt-12 sm:gap-6">
             @foreach ($people as $person)
-                <div class="group overflow-hidden rounded-sm border border-black-soft/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_16px_32px_rgb(0_0_0/0.10)]">
+                <div class="group w-[calc(50%-0.375rem)] overflow-hidden rounded-sm border sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] border-black-soft/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_16px_32px_rgb(0_0_0/0.10)]">
                     <x-web.placeholder class="aspect-[4/5]" :label="'Foto '.$person['name']" />
-                    <div class="p-6">
-                        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">{{ $person['position'] }}</p>
-                        <h3 class="mt-2 text-xl font-black tracking-tight text-black-soft">{{ $person['name'] }}</h3>
-                        <p class="mt-3 text-sm leading-7 text-muted">{{ \Illuminate\Support\Str::limit($lorem, 80) }}</p>
+                    <div class="p-3 sm:p-6">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-brand sm:text-[11px] sm:tracking-[0.2em]">{{ $person['position'] }}</p>
+                        <h3 class="mt-1.5 text-base font-black tracking-tight text-black-soft sm:mt-2 sm:text-xl">{{ $person['name'] }}</h3>
+                        <p class="mt-3 hidden text-sm leading-7 text-muted sm:block">{{ \Illuminate\Support\Str::limit($lorem, 80) }}</p>
                     </div>
                 </div>
             @endforeach

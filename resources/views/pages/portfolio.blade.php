@@ -44,15 +44,15 @@
             @endforeach
         </div>
 
-        {{-- Bento grid: mode "Semua" memakai ukuran bervariasi (besar, tinggi, lebar, kecil). Saat satu unit dipilih, semua kartu sama besar dalam grid 3 kolom x 2 baris. --}}
+        {{-- Mobile/tablet: 2 kolom via flex-wrap; jumlah ganjil (termasuk setelah filter) membuat kartu terakhir berada di tengah. Desktop: bento grid. Mode "Semua" memakai ukuran bervariasi (besar, tinggi, lebar, kecil). Saat satu unit dipilih, semua kartu sama besar dalam grid 3 kolom x 2 baris. --}}
         @php
             $spans = [1 => 'lg:col-span-2 lg:row-span-2', 4 => 'lg:row-span-2', 5 => 'lg:col-span-2', 8 => 'lg:col-span-2'];
         @endphp
-        <div data-reveal-stagger class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-flow-dense lg:grid-cols-3"
+        <div data-reveal-stagger class="mt-10 flex flex-wrap justify-center gap-3 sm:gap-4 lg:grid lg:grid-flow-dense lg:grid-cols-3 lg:justify-normal"
              :class="unit === 'all' ? 'lg:auto-rows-[15rem]' : 'lg:auto-rows-[18rem]'">
             @foreach ($projects as $project)
                 @php($unitName = collect($companies)->firstWhere('slug', $project['unit'])['name'])
-                <div x-show="unit === 'all' || unit === '{{ $project['unit'] }}'"
+                <div x-show="unit === 'all' || unit === '{{ $project['unit'] }}'" class="w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.5rem)] lg:w-auto"
                      @if (isset($spans[$loop->iteration])) :class="unit === 'all' ? '{{ $spans[$loop->iteration] }}' : ''" @endif>
                     <x-web.project-card :project="$project" :unit-name="$unitName" ratio="aspect-square sm:aspect-[4/3]" class="lg:aspect-auto lg:h-full" />
                 </div>
