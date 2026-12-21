@@ -151,7 +151,7 @@
                                 @endforeach
                             @else
                                 @foreach ($companies as $company)
-                                    <li><a href="{{ route('companies.show', $company['slug']) }}" class="block py-2.5 pl-5 text-sm text-white/60 transition-colors hover:text-white">{{ $company['name'] }}</a></li>
+                                    <li><a href="{{ route('companies.show', $company['slug']) }}" @if (request()->routeIs('companies.show') && request()->route('slug') === $company['slug']) aria-current="page" @endif class="-ml-0.5 block border-l-2 border-transparent py-2.5 pl-5 text-sm text-white/60 transition-colors hover:text-white aria-[current=page]:border-brand-bright aria-[current=page]:bg-white/[0.06] aria-[current=page]:font-bold aria-[current=page]:text-white">{{ $company['name'] }}</a></li>
                                 @endforeach
                             @endif
                         </ul>
