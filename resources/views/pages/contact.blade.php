@@ -98,9 +98,17 @@
         <x-web.section-title eyebrow="Unit Usaha" title="Hubungi unit usaha kami" center>{{ $lorem }}</x-web.section-title>
         <div data-reveal-stagger class="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             @foreach ($companies as $company)
-                <div class="rounded-sm border border-black-soft/10 bg-white p-6 shadow-sm">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">{{ $company['sector'] }}</p>
-                    <h3 class="mt-2 text-lg font-bold tracking-tight text-black-soft">{{ $company['name'] }}</h3>
+                <div class="rounded-sm border border-black-soft/10 bg-white p-5 shadow-sm sm:p-6">
+                    {{-- Kepala kartu: logo bulat kecil di kiri (placeholder; ganti dengan <img class="size-full object-contain">), nama dan bidang usaha di kanan. Sengaja berbeda dari kartu unit usaha di Beranda/Unit Usaha. --}}
+                    <div class="flex items-center gap-4 border-b border-black-soft/10 pb-4">
+                        <span role="img" aria-label="Logo {{ $company['name'] }}" class="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-black-soft/10 bg-gray-tint p-1.5">
+                            <span class="flex size-full items-center justify-center rounded-full border border-dashed border-black-soft/25 text-[8px] font-bold uppercase tracking-wider text-muted">Logo</span>
+                        </span>
+                        <div class="min-w-0">
+                            <p class="truncate text-[11px] font-bold uppercase tracking-[0.2em] text-brand">{{ $company['sector'] }}</p>
+                            <h3 class="mt-0.5 truncate text-lg font-bold tracking-tight text-black-soft">{{ $company['name'] }}</h3>
+                        </div>
+                    </div>
                     <ul class="mt-4 space-y-2 text-sm text-muted">
                         <li class="flex items-center gap-3"><x-ui.icon name="phone" class="size-4 shrink-0 text-brand" />{{ $company['phone'] }}</li>
                         <li class="flex items-center gap-3"><x-ui.icon name="mail" class="size-4 shrink-0 text-brand" /><span class="break-all">{{ $company['email'] }}</span></li>

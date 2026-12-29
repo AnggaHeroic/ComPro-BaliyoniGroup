@@ -7,10 +7,10 @@
 @endphp
 <x-web.page-header :eyebrow="$company['sector']" :title="$company['name']" :image="$company['image'] ?? null" compact>
     {{ $lorem }}
-    {{-- AREA LOGO UNIT USAHA (placeholder): kartu putih agar logo berwarna tetap terlihat. Ganti kotak "Logo" dengan <img class="max-h-full max-w-full object-contain"> bila tersedia. --}}
+    {{-- AREA LOGO UNIT USAHA (placeholder): lingkaran putih agar logo berwarna tetap terlihat (sama dengan kartu unit usaha). Ganti kotak "Logo" dengan <img class="size-full object-contain"> bila tersedia; lingkaran sudah overflow-hidden. --}}
     <x-slot:logo>
-        <div role="img" aria-label="Logo {{ $company['name'] }}" class="flex size-32 items-center justify-center rounded-sm bg-white p-4 shadow-sm sm:size-36 lg:size-40">
-            <span class="flex size-full items-center justify-center rounded-sm border border-dashed border-black-soft/30 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-muted">Logo</span>
+        <div role="img" aria-label="Logo {{ $company['name'] }}" class="flex size-32 items-center justify-center overflow-hidden rounded-full bg-white p-4 shadow-sm ring-4 ring-white/15 sm:size-36 lg:size-40">
+            <span class="flex size-full items-center justify-center rounded-full border border-dashed border-black-soft/30 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-muted">Logo</span>
         </div>
     </x-slot:logo>
 </x-web.page-header>
