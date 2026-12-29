@@ -54,9 +54,9 @@
 
             <div>
                 <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand">Proyek Lainnya</p>
-                <div data-reveal-stagger class="mt-4 space-y-4">
+                <div data-reveal-stagger class="mt-4 grid gap-4 md:grid-cols-3 lg:grid-cols-1">
                     @foreach ($others as $other)
-                        <x-web.project-card :project="$other" :unit-name="collect($companies)->firstWhere('slug', $other['unit'])['name']" ratio="aspect-[16/9]" />
+                        <x-web.project-card :project="$other" :unit-name="collect($companies)->firstWhere('slug', $other['unit'])['name']" ratio="aspect-[16/9] md:aspect-[4/3] lg:aspect-[16/9]" />
                     @endforeach
                 </div>
             </div>
