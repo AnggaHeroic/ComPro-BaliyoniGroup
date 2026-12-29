@@ -2,9 +2,11 @@
 @props(['company', 'size' => 'compact'])
 @php($medium = $size === 'medium')
 <a href="{{ route('companies.show', $company['slug']) }}" @class(['group flex overflow-hidden rounded-sm border border-black-soft/10 bg-white shadow-sm sm:flex-col transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_16px_32px_rgb(0_0_0/0.10)]', 'flex-col' => $medium])>
-    {{-- AREA LOGO UNIT USAHA (placeholder). Ganti kotak "Logo" dengan <img class="max-h-full max-w-full object-contain"> bila logo tersedia. --}}
-    <div role="img" aria-label="Logo {{ $company['name'] }}" @class(['flex items-center justify-center border-black-soft/10 bg-white p-4', 'aspect-[5/2] border-b' => $medium, 'w-28 shrink-0 border-r sm:aspect-[5/2] sm:w-auto sm:border-b sm:border-r-0' => ! $medium])>
-        <span class="flex size-full max-h-24 max-w-48 items-center justify-center rounded-sm border border-dashed border-black-soft/25 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">Logo</span>
+    {{-- AREA LOGO UNIT USAHA (placeholder): lingkaran putih di atas latar abu-abu lembut. Ganti kotak bertuliskan "Logo" dengan <img class="size-full object-contain"> bila logo tersedia (lingkaran sudah overflow-hidden). Tone latar sengaja lebih gelap dari bg-gray-tint agar tidak menyatu dengan section abu-abu. --}}
+    <div role="img" aria-label="Logo {{ $company['name'] }}" @class(['flex items-center justify-center border-black-soft/10 bg-zinc-200/70', 'h-40 border-b' => $medium, 'w-28 shrink-0 border-r sm:h-40 sm:w-auto sm:border-b sm:border-r-0' => ! $medium])>
+        <span @class(['flex items-center justify-center overflow-hidden rounded-full border border-black-soft/10 bg-white shadow-sm', 'size-32 p-3' => $medium, 'size-16 p-1.5 sm:size-32 sm:p-3' => ! $medium])>
+            <span class="flex size-full items-center justify-center rounded-full border border-dashed border-black-soft/25 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">Logo</span>
+        </span>
     </div>
     <div class="flex min-w-0 flex-1 flex-col p-4 sm:p-6">
         <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">{{ $company['sector'] }}</p>
