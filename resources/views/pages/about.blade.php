@@ -58,15 +58,20 @@
 </section>
 
 {{-- Sejarah --}}
-<section class="py-20 sm:py-24">
+<section class="py-24 sm:py-28">
     <div class="container-site">
         <x-web.section-title eyebrow="Sejarah" title="Lorem ipsum dolor sit" center />
-        <ol data-reveal-stagger class="mx-auto mt-12 max-w-3xl border-l-2 border-black-soft/15">
+        {{-- Mobile: satu garis di kiri. Desktop (md+): garis di tengah, item bergantian kiri-kanan. --}}
+        <ol data-reveal-stagger class="relative mx-auto mt-14 max-w-4xl sm:mt-16">
+            <span class="absolute bottom-2 left-1.5 top-2 w-0.5 bg-black-soft/10 md:left-1/2 md:-translate-x-1/2" aria-hidden="true"></span>
             @foreach (['0000', '0000', '0000', '0000'] as $year)
-                <li class="relative pb-10 pl-8 last:pb-0">
-                    <span class="absolute -left-[7px] top-1.5 size-3 bg-brand-bright" aria-hidden="true"></span>
-                    <p class="font-display text-xl font-black text-black-soft">{{ $year }}</p>
-                    <p class="mt-2 text-sm leading-7 text-muted">{{ $lorem }}</p>
+                <li class="relative pb-12 pl-10 last:pb-0 md:w-1/2 sm:pb-16 {{ $loop->odd ? 'md:pl-0 md:pr-14' : 'md:ml-auto md:pl-14' }}">
+                    <span class="absolute -left-[0.0625rem] top-3 size-3.5 rounded-full bg-brand-bright ring-4 ring-white {{ $loop->odd ? 'md:left-auto md:-right-[0.4375rem]' : 'md:-left-[0.4375rem]' }}" aria-hidden="true"></span>
+                    <div class="{{ $loop->odd ? 'md:text-right' : '' }}">
+                        <p class="font-display text-4xl font-black leading-none tracking-tight text-black-soft sm:text-5xl">{{ $year }}</p>
+                        <span class="mt-4 block h-0.5 w-10 bg-brand-bright {{ $loop->odd ? 'md:ml-auto' : '' }}" aria-hidden="true"></span>
+                        <p class="mt-4 text-sm leading-7 text-muted sm:text-base sm:leading-8">{{ $lorem }}</p>
+                    </div>
                 </li>
             @endforeach
         </ol>
@@ -128,15 +133,17 @@
 <section class="bg-gray-tint py-20 sm:py-24">
     <div class="container-site">
         <x-web.section-title eyebrow="Pimpinan" title="Lorem ipsum dolor" />
-        {{-- Flex-wrap + justify-center: jika jumlahnya ganjil, kartu terakhir berada di tengah. Lebar kartu: 2 kolom (mobile/tablet), 3 kolom (desktop). --}}
-        <div data-reveal-stagger class="mt-10 flex flex-wrap justify-center gap-3 sm:mt-12 sm:gap-6">
+        {{-- Flex-wrap + justify-center: jika jumlahnya ganjil, baris terakhir berada di tengah. Foto bulat, teks rata tengah. 2 kolom (mobile), 3 kolom (desktop). --}}
+        <div data-reveal-stagger class="mt-10 flex flex-wrap justify-center gap-x-4 gap-y-10 sm:mt-14 sm:gap-x-8 sm:gap-y-14">
             @foreach ($people as $person)
-                <div class="group w-[calc(50%-0.375rem)] overflow-hidden rounded-sm border sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] border-black-soft/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_16px_32px_rgb(0_0_0/0.10)]">
-                    <x-web.placeholder class="aspect-[4/5]" :label="'Foto '.$person['name']" />
-                    <div class="p-3 sm:p-6">
+                <div class="group w-[calc(50%-0.5rem)] text-center sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)]">
+                    <div class="mx-auto w-full max-w-[16rem] rounded-full border-4 border-white shadow-[0_8px_24px_rgb(0_0_0/0.10)] ring-1 ring-black-soft/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:ring-brand/60 group-hover:shadow-[0_16px_32px_rgb(0_0_0/0.14)]">
+                        <x-web.placeholder class="aspect-square rounded-full" :label="'Foto '.$person['name']" />
+                    </div>
+                    <div class="mt-4 sm:mt-6">
                         <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-brand sm:text-[11px] sm:tracking-[0.2em]">{{ $person['position'] }}</p>
                         <h3 class="mt-1.5 text-base font-black tracking-tight text-black-soft sm:mt-2 sm:text-xl">{{ $person['name'] }}</h3>
-                        <p class="mt-3 hidden text-sm leading-7 text-muted sm:block">{{ \Illuminate\Support\Str::limit($lorem, 80) }}</p>
+                        <p class="mx-auto mt-3 hidden max-w-xs text-sm leading-7 text-muted sm:block">{{ \Illuminate\Support\Str::limit($lorem, 80) }}</p>
                     </div>
                 </div>
             @endforeach

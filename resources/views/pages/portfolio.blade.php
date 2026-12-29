@@ -10,13 +10,13 @@
              @click.outside="open = false" @keydown.escape="open = false">
             <p id="filter-unit-label" class="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-brand">Filter unit usaha</p>
             <button type="button" @click="open = !open" :aria-expanded="open" aria-haspopup="listbox" aria-labelledby="filter-unit-label"
-                    class="flex w-full items-center justify-between border border-black-soft/20 bg-white px-4 py-3 text-left text-xs font-bold uppercase tracking-[0.14em] text-black-soft"
+                    class="flex w-full items-center justify-between rounded-sm border border-black-soft/20 bg-white px-4 py-3 text-left text-xs font-bold uppercase tracking-[0.14em] text-black-soft"
                     :class="open ? 'border-brand' : ''">
                 <span x-text="unit === 'all' ? 'Semua' : names[unit]">Semua</span>
                 <svg class="size-4 shrink-0 transition-transform" :class="open ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <ul x-show="open" x-cloak role="listbox" aria-labelledby="filter-unit-label"
-                class="absolute inset-x-0 z-20 mt-1 border border-black-soft/20 bg-white shadow-[0_12px_24px_rgb(0_0_0/0.12)]">
+                class="absolute inset-x-0 z-20 mt-1 overflow-hidden rounded-sm border border-black-soft/20 bg-white shadow-[0_12px_24px_rgb(0_0_0/0.12)]">
                 <li role="option" :aria-selected="unit === 'all'">
                     <button type="button" @click="unit = 'all'; open = false"
                             :class="unit === 'all' ? 'bg-black-soft text-white' : 'text-black-soft hover:bg-gray-tint'"
@@ -36,11 +36,11 @@
         <div data-reveal class="hidden flex-wrap gap-2 sm:flex">
             <button type="button" @click="unit = 'all'" :aria-pressed="unit === 'all'"
                     :class="unit === 'all' ? 'border-black-soft bg-black-soft text-white' : 'border-black-soft/20 text-black-soft hover:border-brand hover:text-brand'"
-                    class="border px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] transition-colors">Semua</button>
+                    class="rounded-sm border px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] transition-colors">Semua</button>
             @foreach ($companies as $company)
                 <button type="button" @click="unit = '{{ $company['slug'] }}'" :aria-pressed="unit === '{{ $company['slug'] }}'"
                         :class="unit === '{{ $company['slug'] }}' ? 'border-black-soft bg-black-soft text-white' : 'border-black-soft/20 text-black-soft hover:border-brand hover:text-brand'"
-                        class="border px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] transition-colors">{{ $company['name'] }}</button>
+                        class="rounded-sm border px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] transition-colors">{{ $company['name'] }}</button>
             @endforeach
         </div>
 
@@ -48,12 +48,13 @@
         @php
             $spans = [1 => 'lg:col-span-2 lg:row-span-2', 4 => 'lg:row-span-2', 5 => 'lg:col-span-2', 8 => 'lg:col-span-2'];
         @endphp
-        <div data-reveal-stagger class="mt-10 flex flex-wrap justify-center gap-3 sm:gap-4 lg:grid lg:grid-flow-dense lg:grid-cols-3 lg:justify-normal"
-             :class="unit === 'all' ? 'lg:auto-rows-[15rem]' : 'lg:auto-rows-[18rem]'">
+        <div data-reveal-stagger class="mt-10 flex flex-wrap justify-center gap-3 sm:gap-4"
+             :class="unit === 'all' ? 'lg:grid lg:grid-flow-dense lg:grid-cols-3 lg:auto-rows-[15rem]' : ''">
             @foreach ($projects as $project)
                 @php($unitName = collect($companies)->firstWhere('slug', $project['unit'])['name'])
-                <div x-show="unit === 'all' || unit === '{{ $project['unit'] }}'" class="w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.5rem)] lg:w-auto"
-                     @if (isset($spans[$loop->iteration])) :class="unit === 'all' ? '{{ $spans[$loop->iteration] }}' : ''" @endif>
+                {{-- Mode "Semua": sel grid bento. Mode unit: baris flex rata tengah, tinggi sama, sehingga 1-2 kartu tidak menempel di kiri. --}}
+                <div x-show="unit === 'all' || unit === '{{ $project['unit'] }}'" class="w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.5rem)]"
+                     :class="unit === 'all' ? 'lg:w-auto {{ $spans[$loop->iteration] ?? '' }}' : 'lg:h-72 lg:w-[calc(33.333%-0.667rem)]'">
                     <x-web.project-card :project="$project" :unit-name="$unitName" ratio="aspect-square sm:aspect-[4/3]" class="lg:aspect-auto lg:h-full" />
                 </div>
             @endforeach
